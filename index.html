@@ -98,18 +98,81 @@
           qrbox: { width: 250, height: 250 }
         },
         function(maQR) {
-          document.getElementById("ketQua").textContent =
-            "Đã quét được mã: " + maQR;
+  document.getElementById("ketQua").textContent =
+    "Đang tra cứu mã: " + maQR;
 
-          dungQuet();
-        }
+  dungQuet();
+
+  if (maQR.startsWith("LIB")) {
+    traCuuHocSinh(maQR);
+  } 
+  else if (maQR.startsWith("BK")) {
+    traCuuSach(maQR);
+  } 
+  else {
+    document.getElementById("ketQua").textContent =
+      "Mã QR không hợp lệ: " + maQR;
+  }
+}
       ).catch(function(error) {
         document.getElementById("ketQua").textContent =
           "Không bật được camera: " + error;
         scanner = null;
       });
     }
+function traCuuHocSinh(maThe) {
+  const callback = "nhanKetQuaHocSinh";
+  const script = document.createElement("script");
 
+  script.src = "https://script.google.com/macros/s/AKfycbzGCiLcWeQRkCtztxwOA62iie0GMqm4-7j8x3DY2IwWt1m3XVoRwapTsmIXRqJrN9AI1Q/exec?api=hocsinh&maThe=" 
+    + encodeURIComponent(maThe)
+    + "&callback=" + callback;
+
+  document.body.appendChild(script);
+}
+
+function nhanKetQuaHocSinh(data) {
+  if (!data.thanhCong) {
+    document.getElementById("ketQua").textContent =
+      "Không tìm thấy học sinh!";
+    return;
+  }
+
+  document.getElementById("ketQua").innerHTML =
+    "THÔNG TIN HỌC SINH<br>" +
+    "Mã thẻ: " + data.maThe + "<br>" +
+    "Họ tên: " + data.hoTen + "<br>" +
+    "Lớp: " + data.lop + "<br>" +
+    "Trạng thái: " + data.trangThai;
+}
+
+function traCuuSach(maSach) {
+  const callback = "nhanKetQuaSach";
+  const script = document.createElement("script");
+
+  script.src = "https://script.google.com/macros/s/AKfycbzGCiLcWeQRkCtztxwOA62iie0GMqm4-7j8x3DY2IwWt1m3XVoRwapTsmIXRqJrN9AI1Q/exec?api=sach&maSach="
+    + encodeURIComponent(maSach)
+    + "&callback=" + callback;
+
+  document.body.appendChild(script);
+}
+
+function nhanKetQuaSach(data) {
+  if (!data.thanhCong) {
+    document.getElementById("ketQua").textContent =
+      "Không tìm thấy sách!";
+    return;
+  }
+
+  document.getElementById("ketQua").innerHTML =
+    "THÔNG TIN SÁCH<br>" +
+    "Mã sách: " + data.maSach + "<br>" +
+    "Tên sách: " + data.tenSach + "<br>" +
+    "Tác giả: " + data.tacGia + "<br>" +
+    "Thể loại: " + data.theLoai + "<br>" +
+    "Vị trí: " + data.viTri + "<br>" +
+    "Trạng thái: " + data.trangThai;
+}
     function dungQuet() {
       if (scanner) {
         scanner.stop().then(function() {
