@@ -79,13 +79,24 @@
     <button onclick="dungQuet()">DỪNG QUÉT</button>
 
     <div id="ketQua">
-      Chưa quét được mã QR
-    </div>
-  </div>
+  Chưa quét được mã QR
+</div>
+
+<button
+  id="nutXacNhanMuon"
+  onclick="xacNhanMuon()"
+  style="display:none; margin-top:15px; padding:12px 20px; background:#2563eb; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">
+  XÁC NHẬN MƯỢN
+</button>
+
+</div>
 
   <script>
     let scanner = null;
-
+let maTheDaQuet = "";
+let maSachDaQuet = "";
+let thongTinHocSinh = null;
+let thongTinSach = null;
     function batDauQuet() {
       if (scanner) return;
 
@@ -97,16 +108,15 @@
           fps: 10,
           qrbox: { width: 250, height: 250 }
         },
-        function(maQR) {
-  document.getElementById("ketQua").textContent =
-    "Đang tra cứu mã: " + maQR;
-
+       function(maQR) {
   dungQuet();
 
   if (maQR.startsWith("LIB")) {
+    maTheDaQuet = maQR;
     traCuuHocSinh(maQR);
   } 
   else if (maQR.startsWith("BK")) {
+    maSachDaQuet = maQR;
     traCuuSach(maQR);
   } 
   else {
@@ -133,10 +143,13 @@ function traCuuHocSinh(maThe) {
 
 function nhanKetQuaHocSinh(data) {
   if (!data.thanhCong) {
+    thongTinHocSinh = null;
     document.getElementById("ketQua").textContent =
       "Không tìm thấy học sinh!";
     return;
   }
+
+  thongTinHocSinh = data;
 
   document.getElementById("ketQua").innerHTML =
     "THÔNG TIN HỌC SINH<br>" +
@@ -159,10 +172,13 @@ function traCuuSach(maSach) {
 
 function nhanKetQuaSach(data) {
   if (!data.thanhCong) {
+    thongTinSach = null;
     document.getElementById("ketQua").textContent =
       "Không tìm thấy sách!";
     return;
   }
+
+  thongTinSach = data;
 
   document.getElementById("ketQua").innerHTML =
     "THÔNG TIN SÁCH<br>" +
