@@ -173,6 +173,7 @@ function traCuuSach(maSach) {
 function nhanKetQuaSach(data) {
   if (!data.thanhCong) {
     thongTinSach = null;
+    capNhatNutMuon();
     document.getElementById("ketQua").textContent =
       "Không tìm thấy sách!";
     return;
@@ -188,18 +189,30 @@ function nhanKetQuaSach(data) {
     "Thể loại: " + data.theLoai + "<br>" +
     "Vị trí: " + data.viTri + "<br>" +
     "Trạng thái: " + data.trangThai;
+
+  capNhatNutMuon();
 }
-    function dungQuet() {
-      if (scanner) {
-        scanner.stop().then(function() {
-          scanner.clear();
-          scanner = null;
-        }).catch(function(error) {
-          console.log(error);
-          scanner = null;
-        });
-      }
-    }
+
+function dungQuet() {
+  if (scanner) {
+    scanner.stop().then(function() {
+      scanner.clear();
+      scanner = null;
+    }).catch(function(error) {
+      console.log(error);
+      scanner = null;
+    });
+  }
+}
+    function capNhatNutMuon() {
+  const nut = document.getElementById("nutXacNhanMuon");
+
+  if (thongTinHocSinh && thongTinSach) {
+    nut.style.display = "block";
+  } else {
+    nut.style.display = "none";
+  }
+}
   </script>
 
 </body>
