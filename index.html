@@ -150,7 +150,7 @@ function nhanKetQuaHocSinh(data) {
   }
 
   thongTinHocSinh = data;
-
+guiMaQuetLenAppsScript("hocsinh", maTheDaQuet);
   document.getElementById("ketQua").innerHTML =
     "THÔNG TIN HỌC SINH<br>" +
     "Mã thẻ: " + data.maThe + "<br>" +
@@ -180,7 +180,7 @@ function nhanKetQuaSach(data) {
   }
 
   thongTinSach = data;
-
+guiMaQuetLenAppsScript("sach", maSachDaQuet);
   document.getElementById("ketQua").innerHTML =
     "THÔNG TIN SÁCH<br>" +
     "Mã sách: " + data.maSach + "<br>" +
@@ -248,6 +248,28 @@ function dungQuet() {
       "Mượn sách thành công! Có thể quét lượt tiếp theo.";
   } else {
     alert(data.thongBao || "Mượn sách thất bại!");
+  }
+}
+    function guiMaQuetLenAppsScript(loai, ma) {
+  const url = "https://script.google.com/macros/s/AKfycbzGCiLcWeQRkCtztxwOA62iie0GMqm4-7j8x3DY2IwWt1m3XVoRwapTsmIXRqJrN9AI1Q/exec";
+
+  const script = document.createElement("script");
+
+  script.src =
+    url +
+    "?api=ghiNhanQuet" +
+    "&loai=" + encodeURIComponent(loai) +
+    "&ma=" + encodeURIComponent(ma) +
+    "&callback=nhanKetQuaGhiNhanQuet";
+
+  document.body.appendChild(script);
+}
+
+function nhanKetQuaGhiNhanQuet(data) {
+  if (data.thanhCong) {
+    console.log(data.thongBao);
+  } else {
+    console.log(data.thongBao);
   }
 }
   </script>
