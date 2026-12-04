@@ -213,6 +213,43 @@ function dungQuet() {
     nut.style.display = "none";
   }
 }
+    function xacNhanMuon() {
+  if (!thongTinHocSinh || !thongTinSach) {
+    alert("Hãy quét đủ mã học sinh và mã sách!");
+    return;
+  }
+
+  if (!confirm("Xác nhận cho học sinh mượn sách này?")) {
+    return;
+  }
+
+  const script = document.createElement("script");
+
+  script.src =
+    "https://script.google.com/macros/s/AKfycbzGCiLcWeQRkCtztxwOA62iie0GMqm4-7j8x3DY2IwWt1m3XVoRwapTsmIXRqJrN9AI1Q/exec" +
+    "?api=muon" +
+    "&maThe=" + encodeURIComponent(maTheDaQuet) +
+    "&maSach=" + encodeURIComponent(maSachDaQuet) +
+    "&callback=nhanKetQuaMuon";
+
+  document.body.appendChild(script);
+}
+    function nhanKetQuaMuon(data) {
+  if (data.thanhCong) {
+    alert("Mượn sách thành công!");
+
+    thongTinHocSinh = null;
+    thongTinSach = null;
+    maTheDaQuet = "";
+    maSachDaQuet = "";
+
+    document.getElementById("nutXacNhanMuon").style.display = "none";
+    document.getElementById("ketQua").textContent =
+      "Mượn sách thành công! Có thể quét lượt tiếp theo.";
+  } else {
+    alert(data.thongBao || "Mượn sách thất bại!");
+  }
+}
   </script>
 
 </body>
